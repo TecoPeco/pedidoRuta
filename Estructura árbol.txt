@@ -1,0 +1,125 @@
+pedidoruta/
+├─ pubspec.yaml
+├─ assets/
+│  ├─ images/
+│  │  ├─ logo.png
+│  │  └─ splash.png
+│  └─ fonts/
+├─ lib/
+│  ├─ main.dart
+│  ├─ app/
+│  │  ├─ app.dart                 # MaterialApp + routes
+│  │  ├─ router.dart              # GoRouter / Navigator routes
+│  │  ├─ theme.dart               # ThemeData (limpio, serio)
+│  │  └─ bootstrap.dart           # init BD, load settings, demo check
+│  │
+│  ├─ core/
+│  │  ├─ constants/
+│  │  │  ├─ demo_constants.dart    # MAX_ORDERS, MAX_DAYS (y hard expire param)
+│  │  │  ├─ formats.dart           # formatos de fecha, moneda
+│  │  │  └─ keys.dart              # claves settings
+│  │  ├─ utils/
+│  │  │  ├─ money.dart             # redondeos por línea, helpers Decimal
+│  │  │  ├─ text.dart              # helpers de plantillas whatsapp (bold etc)
+│  │  │  ├─ validators.dart        # validaciones simples
+│  │  │  └─ initials.dart          # genera INI del comercial
+│  │  ├─ widgets/
+│  │  │  ├─ primary_button.dart
+│  │  │  ├─ section_header.dart
+│  │  │  ├─ empty_state.dart
+│  │  │  └─ status_chip.dart       # ✓ enviado / 🔒 demo
+│  │  └─ errors/
+│  │     ├─ app_exception.dart
+│  │     └─ failure.dart
+│  │
+│  ├─ data/
+│  │  ├─ db/
+│  │  │  ├─ app_db.dart            # Drift database
+│  │  │  ├─ tables/
+│  │  │  │  ├─ users.dart
+│  │  │  │  ├─ routes.dart
+│  │  │  │  ├─ clients.dart
+│  │  │  │  ├─ products.dart
+│  │  │  │  ├─ tariffs.dart
+│  │  │  │  ├─ product_prices.dart
+│  │  │  │  ├─ orders.dart
+│  │  │  │  ├─ order_lines.dart
+│  │  │  │  └─ app_config.dart     # settings + demo fields
+│  │  │  ├─ daos/
+│  │  │  │  ├─ users_dao.dart
+│  │  │  │  ├─ routes_dao.dart
+│  │  │  │  ├─ clients_dao.dart
+│  │  │  │  ├─ products_dao.dart
+│  │  │  │  └─ orders_dao.dart
+│  │  │  └─ migrations/
+│  │  │     └─ migration_v1.dart
+│  │  ├─ repositories/
+│  │  │  ├─ users_repo.dart
+│  │  │  ├─ routes_repo.dart
+│  │  │  ├─ clients_repo.dart
+│  │  │  ├─ catalog_repo.dart
+│  │  │  ├─ orders_repo.dart
+│  │  │  └─ demo_repo.dart         # checks demo limits
+│  │  └─ services/
+│  │     ├─ pricing_service.dart    # cálculos: base, dto, igic, total
+│  │     ├─ order_no_service.dart   # genera PR-INI-SEQ (por comercial)
+│  │     ├─ whatsapp_templates.dart # almacén/oficina/cliente
+│  │     └─ share_service.dart      # whatsapp intent + pdf share (fase 2)
+│  │
+│  ├─ features/
+│  │  ├─ home/
+│  │  │  ├─ home_page.dart
+│  │  │  └─ home_controller.dart
+│  │  │
+│  │  ├─ orders/
+│  │  │  ├─ select_client/
+│  │  │  │  ├─ select_client_page.dart
+│  │  │  │  └─ select_client_controller.dart
+│  │  │  ├─ builder/
+│  │  │  │  ├─ order_builder_page.dart
+│  │  │  │  ├─ order_builder_controller.dart
+│  │  │  │  └─ widgets/
+│  │  │  │     ├─ product_row.dart
+│  │  │  │     ├─ qty_stepper.dart
+│  │  │  │     └─ discount_dialog.dart
+│  │  │  ├─ finalize/
+│  │  │  │  ├─ order_finalize_page.dart
+│  │  │  │  ├─ order_finalize_controller.dart
+│  │  │  │  └─ widgets/
+│  │  │  │     ├─ send_buttons.dart
+│  │  │  │     └─ totals_card.dart
+│  │  │  ├─ list/
+│  │  │  │  ├─ orders_page.dart
+│  │  │  │  └─ orders_controller.dart
+│  │  │  └─ detail/
+│  │  │     ├─ order_detail_page.dart
+│  │  │     └─ order_detail_controller.dart
+│  │  │
+│  │  ├─ clients/
+│  │  │  ├─ clients_page.dart
+│  │  │  ├─ clients_controller.dart
+│  │  │  ├─ client_detail_page.dart
+│  │  │  └─ client_detail_controller.dart
+│  │  │
+│  │  ├─ catalog/
+│  │  │  ├─ catalog_page.dart
+│  │  │  ├─ catalog_controller.dart
+│  │  │  ├─ product_detail_page.dart
+│  │  │  └─ product_detail_controller.dart
+│  │  │
+│  │  └─ settings/
+│  │     ├─ settings_page.dart
+│  │     ├─ settings_controller.dart
+│  │     └─ widgets/
+│  │        ├─ phone_list_editor.dart
+│  │        ├─ demo_status_card.dart
+│  │        └─ routes_manager.dart
+│  │
+│  └─ state/
+│     ├─ providers.dart            # Provider/Riverpod bindings
+│     └─ session.dart              # user activo, ini, permisos demo
+│
+└─ test/
+   ├─ pricing_service_test.dart
+   ├─ order_no_service_test.dart
+   └─ whatsapp_templates_test.dart

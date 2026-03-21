@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Marca -->
+    <color name="brand_blue">#101C66</color>
+    <color name="brand_yellow">#F9C843</color>
+    <color name="brand_yellow_light">#FBDB83</color>
+
+    <!-- Neutros -->
+    <color name="text_gray">#6B6C74</color>
+    <color name="gray_green">#A4A498</color>
+
+    <!-- Fondos -->
+    <color name="white">#FFFFFF</color>
+    <color name="cream">#FEF8E6</color>
+
+    <!-- Estados -->
+    <color name="error_red">#B00020</color>
+
+</resources>

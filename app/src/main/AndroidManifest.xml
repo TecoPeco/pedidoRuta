@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    package="com.tecopeco.pedidoruta">
+
+    <!-- ✅ PERMISO NECESARIO PARA VALIDAR HORA ONLINE -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <application
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="false"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.PedidoRuta"
+        tools:targetApi="31">
+
+        <!-- ✅ ACTIVIDAD DE ARRANQUE -->
+        <activity
+            android:name=".features.home.HomeActivity"
+            android:exported="true"
+            android:launchMode="singleTask">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Selección de cliente -->
+        <activity
+            android:name=".features.orders.selectclient.SelectClientActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- Constructor de pedidos -->
+        <activity
+            android:name=".features.orders.builder.OrderBuilderActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- Finalizar / ver pedido -->
+        <activity
+            android:name=".features.orders.finalize.OrderFinalizeActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- Histórico de pedidos -->
+        <activity
+            android:name=".features.orders.list.OrdersListActivity"
+            android:exported="false" />
+
+        <!-- Catálogo -->
+        <activity
+            android:name=".features.catalog.CatalogActivity"
+            android:exported="false" />
+
+        <!-- Ajustes -->
+        <activity
+            android:name=".features.settings.SettingsActivity"
+            android:exported="false" />
+
+        <!-- copiar o whatsapp pedido pasa a envío -->
+        <activity
+            android:name=".features.orders.detail.OrderDetailActivity"
+            android:exported="false" />
+
+    </application>
+
+
+</manifest>

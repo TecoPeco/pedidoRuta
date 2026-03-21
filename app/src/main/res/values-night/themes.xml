@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="Theme.PedidoRuta" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+
+        <!-- Marca -->
+        <item name="colorPrimary">@color/brand_blue</item>
+        <item name="colorPrimaryVariant">@color/brand_blue</item>
+        <item name="colorSecondary">@color/brand_yellow</item>
+        <item name="colorSecondaryVariant">@color/brand_yellow_light</item>
+
+        <!-- Fondos -->
+        <item name="android:windowBackground">@color/cream</item>
+        <item name="colorSurface">@color/white</item>
+
+        <!-- Texto -->
+        <item name="android:textColor">@color/text_gray</item>
+        <item name="android:textColorPrimary">@color/brand_blue</item>
+
+        <!-- Estados -->
+        <item name="colorError">@color/error_red</item>
+
+        <!-- Ripple / selección -->
+        <item name="colorControlHighlight">@color/brand_yellow_light</item>
+
+        <!-- ✅ Unificar icono de navegación (flecha atrás Material) -->
+        <item name="navigationIcon">@drawable/ic_arrow_back_24</item>
+
+        <!-- ✅ Color iconos toolbar -->
+        <item name="toolbarStyle">@style/Widget.PedidoRuta.Toolbar</item>
+
+    </style>
+
+    <!-- Toolbar unificada -->
+    <style name="Widget.PedidoRuta.Toolbar" parent="Widget.MaterialComponents.Toolbar">
+        <item name="titleTextColor">@color/brand_blue</item>
+        <item name="subtitleTextColor">@color/text_gray</item>
+        <item name="navigationIconTint">@color/brand_blue</item>
+    </style>
+
+</resources>

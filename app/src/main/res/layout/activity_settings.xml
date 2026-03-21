@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <!-- ✅ Toolbar estándar (flecha del sistema) -->
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:title="Ajustes" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:paddingTop="12dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- ✅ COMERCIAL ACTIVO -->
+            <Button
+                android:id="@+id/btnCommercial"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Comercial activo (INI)" />
+
+            <!-- IMPORT CSV -->
+            <Button
+                android:id="@+id/btnImportClients"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="Importar CLIENTES (CSV)" />
+
+            <Button
+                android:id="@+id/btnImportProducts"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Importar ARTÍCULOS (CSV)" />
+
+            <!-- BACKUP JSON -->
+            <Button
+                android:id="@+id/btnImportBackupJson"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="Restaurar COPIA de seguridad (JSON)" />
+
+            <Button
+                android:id="@+id/btnBackupOrdersJson"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Crear COPIA de seguridad (JSON)" />
+
+            <!-- EXPORT CSV -->
+            <Button
+                android:id="@+id/btnExportOrdersCsv"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="Exportar pedidos (CSV)" />
+
+            <Button
+                android:id="@+id/btnExportLinesCsv"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Exportar líneas (CSV)" />
+
+            <TextView
+                android:id="@+id/txtStatus"
+                android:layout_width="match_parent"
+                android:layout_height="65dp"
+                android:layout_marginTop="16dp"
+                android:text="Estado: sin acciones"
+                android:textIsSelectable="true" />
+
+        </LinearLayout>
+    </ScrollView>
+
+</LinearLayout>

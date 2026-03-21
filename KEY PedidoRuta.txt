@@ -1,0 +1,25 @@
+PUBLIC KEY (put in app):
+
+MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE69sHp3ldYLAI4MMLE1z6Ncj+LjSw97HTRE/ceEezOG+1qgbtkvrwUInNjVSPC+Nib3ECn1DeTdMh3EvfV35GoA==
+
+PRIVATE KEY (keep on PC only):
+
+MEECAQAwEwYHKoZIzj0CAQYIKoZIzj0DAQcEJzAlAgEBBCBc1bzKbsbdeUEX7pYJ8R8+rFT7OnXZ6DCXAxogy9M8Kw==
+
+
+
+PS C:\Users\User\desktop\pedidoruta> java LicenseTool gen-keys
+PUBLIC KEY (put in app):
+MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEqnZwZPPVKxI05VLR6ojHYEJ88uuyyvhtJ8YgE5TFU8VLLrfHmVmTtKUH10odUF8ZPvC+GZMtp8w7VxeAB0oIwQ==
+
+PRIVATE KEY (keep on PC only):
+MEECAQAwEwYHKoZIzj0CAQYIKoZIzj0DAQcEJzAlAgEBBCD4Oz1y7+KCNZFHTs2RKyS9McNf4rvXA+tJvl42iCW5UQ==
+PS C:\Users\User\desktop\pedidoruta>
+
+
+PUBLIC KEY (put in app):
+MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEZ1of8VDiOnlRQs7D+5V0J2nT+rje/0P5GEaZPgdXsrjupBm/jv9gQWDR22cqXafUzayxqh3hNjZVIC/k9eKcxg==
+
+PRIVATE KEY (keep on PC only):
+MEECAQAwEwYHKoZIzj0CAQYIKoZIzj0DAQcEJzAlAgEBBCCUJJRHEnEZB2YW9wm+wUOsgtijrIPOHszfFjbE55s9hg==
+PS C:\Users\User\desktop\pedidoruta>
