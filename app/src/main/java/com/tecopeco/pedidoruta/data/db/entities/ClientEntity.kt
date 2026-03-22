@@ -9,7 +9,8 @@ import androidx.room.PrimaryKey
     indices = [
         Index(value = ["iid"], unique = true),
         Index(value = ["route"]),
-        Index(value = ["name"])
+        Index(value = ["name"]),
+        Index(value = ["fiscalName"])
     ]
 )
 data class ClientEntity(
@@ -17,6 +18,7 @@ data class ClientEntity(
 
     val iid: String,       // IID_CLIENTE
     val name: String,      // NOMBRE_COMERCIAL
+    val fiscalName: String? = null, // NOMBRE_FISCAL / RAZON_SOCIAL
     val address: String,
     val municipio: String,
     val route: String,

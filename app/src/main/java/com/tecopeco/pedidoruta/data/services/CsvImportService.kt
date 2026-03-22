@@ -26,6 +26,7 @@ class CsvImportService(private val context: Context) {
 
             val idxIid = firstIndex(header, listOf("iid_cliente", "id_cliente", "iid", "id"))
             val idxName = firstIndex(header, listOf("nombre_comercial", "nombre", "cliente"))
+            val idxFiscalName = firstIndex(header, listOf("nombre_fiscal", "razon_social"))
             val idxAddr = firstIndex(header, listOf("direccion"))
             val idxCity = firstIndex(header, listOf("municipio", "ciudad"))
             val idxRoute = firstIndex(header, listOf("ruta"))
@@ -47,6 +48,11 @@ class CsvImportService(private val context: Context) {
                 val iid = r.getOrNull(idxIid)?.trim().orEmpty()
                 val name = r.getOrNull(idxName)?.trim().orEmpty()
                 if (iid.isEmpty() || name.isEmpty()) { skipped++; continue }
+                val fiscalName = r.getOrNull(idxFiscalName)
+                    ?.trim()
+                    .orEmpty()
+                    .takeIf { it.isNotBlank() }
+                    ?.uppercase(Locale.getDefault())
 
                 val address = r.getOrNull(idxAddr)?.trim().orEmpty()
                 val municipio = r.getOrNull(idxCity)?.trim().orEmpty()
@@ -60,6 +66,7 @@ class CsvImportService(private val context: Context) {
                     ClientEntity(
                         iid = iid,
                         name = name.uppercase(Locale.getDefault()),
+                        fiscalName = fiscalName,
                         address = address,
                         municipio = municipio.uppercase(Locale.getDefault()),
                         route = route.uppercase(Locale.getDefault()),
