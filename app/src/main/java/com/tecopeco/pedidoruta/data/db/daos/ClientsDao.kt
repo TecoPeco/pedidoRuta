@@ -22,8 +22,12 @@ interface ClientsDao {
     @Query(
         """
         SELECT * FROM clients
-        WHERE (:route = 'Todas' OR route = :route)
-          AND (name LIKE '%' || :q || '%' OR iid LIKE '%' || :q || '%')
+        WHERE (:route = 'Todas' OR TRIM(route) = TRIM(:route))
+          AND (
+              name LIKE '%' || :q || '%'
+              OR COALESCE(fiscalName, '') LIKE '%' || :q || '%'
+              OR iid LIKE '%' || :q || '%'
+          )
         ORDER BY name
         """
     )

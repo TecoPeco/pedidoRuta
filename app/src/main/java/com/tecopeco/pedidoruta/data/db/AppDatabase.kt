@@ -17,7 +17,7 @@ import com.tecopeco.pedidoruta.data.db.entities.ProductEntity
         OrderEntity::class,
         OrderLineEntity::class // ✅ ahora sí la ve (es del mismo package data.db)
     ],
-    version = 7,
+    version = 8,
     exportSchema = false
 )
 abstract class AppDatabase : RoomDatabase() {

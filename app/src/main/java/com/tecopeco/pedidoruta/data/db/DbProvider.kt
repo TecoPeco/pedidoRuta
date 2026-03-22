@@ -115,6 +115,15 @@ object DbProvider {
         }
     }
 
+    // 7 -> 8: añade nombre fiscal opcional a clients para búsqueda ampliada
+    private val MIGRATION_7_8 = object : Migration(7, 8) {
+        override fun migrate(db: SupportSQLiteDatabase) {
+            if (!tableExists(db, "clients")) return
+            addColumnIfMissing(db, "clients", "fiscalName", "TEXT")
+            db.execSQL("CREATE INDEX IF NOT EXISTS index_clients_fiscalName ON clients(fiscalName)")
+        }
+    }
+
     fun get(context: Context): AppDatabase {
         return INSTANCE ?: synchronized(this) {
             INSTANCE ?: Room.databaseBuilder(
@@ -127,7 +136,8 @@ object DbProvider {
                     MIGRATION_3_4,
                     MIGRATION_4_5,
                     MIGRATION_5_6,
-                    MIGRATION_6_7
+                    MIGRATION_6_7,
+                    MIGRATION_7_8
                 )
                 .build()
                 .also { INSTANCE = it }
